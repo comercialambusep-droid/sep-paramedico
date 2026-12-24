@@ -2,177 +2,261 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#24408E">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>App Paramédicos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH GROUP Academia Digital</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-</script>
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="icon-192.png.png">
 <style>
-body{font-family:Arial;margin:0;background:linear-gradient(180deg,#0d1b3d 0%,#24408E 45%,#1AA386 100%);padding:12px;min-height:100vh}
-.top{background:linear-gradient(135deg,#1AA386 0%,#24408E 100%);color:white;padding:22px 15px 20px;border-radius:20px;text-align:center;margin-bottom:12px;border:4px solid #FFC107;box-shadow:0 8px 20px rgba(0,0,0,.30)}
-.top h1{margin:8px 0 0 0;font-size:24px;letter-spacing:.3px}
-.top p{margin:6px 0 0 0;opacity:0.95;font-size:13px;font-weight:700;color:#FFE082}
-.logo{font-size:52px;width:92px;height:92px;margin:0 auto;background:#fff;border:4px solid #FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.box{background:white;padding:15px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card{background:white;border-radius:18px;padding:18px;margin:12px 0;text-align:left;border:2px solid #FFE082;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.card h2{margin:0 0 5px 0;color:#24408E}
-.card p{color:#666;margin:0 0 12px 0}
-input,select{padding:12px;margin:5px 0;width:95%;box-sizing:border-box;border:1.5px solid #d6dee6;border-radius:10px;font-size:15px}
-button{padding:14px;border:none;border-radius:12px;width:100%;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12)}
-.btn-gasto{background:#1AA386;color:white}
-.btn-inv{background:#24408E;color:white}
-.btn-azul{background:#24408E;color:white}
-.btn-gris{background:#333;color:white}
-.btn-volver{background:#333;color:white;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;background:white;font-size:13px}
-th,td{border:1px solid #ddd;padding:6px;text-align:center}
-input.cant{width:50px;padding:7px;text-align:center;-moz-appearance:textfield;appearance:textfield}
-input.cant::-webkit-outer-spin-button,input.cant::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-select.estado{width:110px;padding:7px}
-.wrap-cant{display:flex;align-items:center;justify-content:center;gap:4px}
-.flechas{display:flex;flex-direction:column;gap:2px}
-.btn-flecha{width:28px !important;padding:2px 0 !important;font-size:11px;background:#24408E;color:white;border-radius:6px;box-shadow:none;line-height:1}
-.ok{background:#c8f7c5}.falta{background:#ffb3b3}.regular{background:#fff3a6}.sobra{background:#ffe6a6}
-.resumen{background:#fff3cd;padding:12px;border-radius:8px;font-weight:bold;text-align:center;border:1px solid #FFC107}
-h2.seccion{background:#24408E;color:white;padding:10px;border-radius:8px;font-size:15px}
-.oculto{display:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at bottom,#450a0a,#020617 55%);color:#fff;min-height:100vh}
+.pantalla{max-width:460px;margin:auto;padding:28px 22px 90px;text-align:center}
+.logo{width:118px;height:118px;border-radius:22px}
+h2{margin:8px 0 0;letter-spacing:2px}
+h2 span,.rojoTxt{color:#ef4444}
+h1{font-size:36px;margin:28px 0 6px}
+.sub{color:#cbd5e1;margin:0 20px 24px}
+input{width:100%;padding:16px;margin:7px 0;border:0;border-radius:10px;font-size:16px;color:#111;background:#fff}
+.clave{position:relative}
+.clave span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:21px;cursor:pointer;color:#111}
+.olvide{text-align:right;color:#ef4444;font-size:13px;margin:2px 2px 14px;cursor:pointer}
+button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-size:17px;font-weight:bold;cursor:pointer}
+.ingresar{background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff}
+.crear{background:transparent;color:#fff;border:1px solid #ef4444}
+.aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
+.pie{color:#cbd5e1;font-size:13px}
+#registro,#app,#curso,#leccion,#olvido{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;text-align:left}
+.top img{width:64px;height:64px;border-radius:14px}
+.buscador{margin:18px 0}
+.tarjeta{text-align:left;background:linear-gradient(135deg,#111827,#7f1d1d);border:1px solid #ef4444;border-radius:18px;padding:20px}
+.etiqueta{display:inline-block;background:#dc2626;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:bold}
+.tarjeta h1{margin:10px 0 2px;font-size:42px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.tema{background:#1e293b;border-radius:14px;padding:16px 6px;font-size:13px;font-weight:bold;min-height:104px}
+.tema.activo{border:2px solid #dc2626;background:#111827;cursor:pointer}
+.tema small{display:block;color:#94a3b8;margin-top:7px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid #334155;display:flex;justify-content:space-around;padding:11px 0;font-size:12px}
+.nav b{color:#ef4444}
+.volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer;font-size:17px}
+.modulo{display:flex;gap:14px;align-items:center;text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;cursor:pointer}
+.numero{background:#dc2626;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.modulo small{color:#94a3b8}
+.barra{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0}
+.barra div{height:100%;width:0;background:#dc2626}
+.paso{text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;line-height:1.5}
+.paso b{color:#fca5a5}
+.nota{text-align:left;background:#450a0a;border:1px solid #ef4444;border-radius:15px;padding:16px;margin:16px 0;line-height:1.6}
+.video{background:#000;border:2px dashed #ef4444;border-radius:16px;padding:42px 16px;margin:14px 0;color:#cbd5e1}
+.video .play{font-size:54px;color:#ef4444}
+.mapa{background:#0f172a;border:1px solid #ef4444;border-radius:16px;padding:18px;margin:14px 0;line-height:1.5}
+.caja{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:11px;font-weight:bold}
+.flecha{color:#ef4444;font-size:22px;font-weight:bold}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
+.tituloSeccion{text-align:left;margin:26px 0 6px}
 </style>
 </head>
 <body>
-<div id="menu">
-<div class="top"><div class="logo">🚑</div><h1>APP PARAMÉDICOS</h1><p>Control de Móviles | Norma 3100</p></div>
-<div class="card"><h2>💸 Registrar un Gasto</h2><p>Lo que gastaste en un servicio, para que bodega lo reponga.</p><button class="btn-gasto" onclick="mostrar('vistaGasto')">➡️ Registrar Gasto</button></div>
-<div class="card"><h2>🚑 Inventario de la Móvil</h2><p>Conteo diario de la móvil antes de salir a turno.</p><button class="btn-inv" onclick="mostrar('vistaInventario')">➡️ Hacer Inventario</button></div>
-<p style="text-align:center;font-size:12px;color:#fff">Versión 1.0 - Tu Empresa</p>
+
+<div id="login" class="pantalla">
+<img class="logo" src="icon-512.png.png">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Bienvenido</h1>
+<p class="sub">Inicia sesión para continuar con tu capacitación</p>
+<input id="loginCorreo" type="email" placeholder="👤  Usuario / correo">
+<div class="clave"><input id="loginClave" type="password" placeholder="🔒  Contraseña"><span onclick="verClave('loginClave',this)">👁️</span></div>
+<div class="olvide" onclick="mostrar('olvido')">¿Olvidaste tu contraseña?</div>
+<button class="ingresar" onclick="ingresar()">Ingresar &nbsp;›</button>
+<p>¿No tienes una cuenta?</p>
+<button class="crear" onclick="mostrar('registro')">👤+ Crear cuenta gratis</button>
+<div class="aprende">🎓 <b>Aprende gratis,</b><br><span class="rojoTxt">certifícate</span> cuando tú quieras.</div>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
-<div id="vistaGasto" class="oculto">
-<button class="btn-volver" onclick="mostrar('menu')">⬅️ Volver al Menú</button>
-<div class="top"><h1>🚑 REGISTRAR GASTO</h1></div>
-<div class="box">
-<label>Móvil</label><br><select id="gasto-movil"><option>MOVIL 13</option><option>MOVIL 37</option><option>MOVIL O2</option></select><br>
-<label>Nombre Paramédico</label><br><input id="gasto-paramedico" placeholder="Tu nombre"><br>
-<label>Número de Bitácora</label><br><input id="gasto-bitacora" placeholder="Ej: 12345"><br>
-<label>Artículo gastado</label><br><input id="gasto-articulo" placeholder="Ej: Guantes"><br>
-<label>Cantidad</label><br><input id="gasto-cantidad" type="number" value="1"><br><br>
-<button class="btn-azul" onclick="enviarGasto()">✅ Registrar Gasto</button>
-<p id="msgGasto" style="text-align:center;font-weight:bold"></p>
+
+<div id="olvido" class="pantalla">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
+<h1 style="font-size:30px">Recuperar contraseña</h1>
+<p class="sub">Escribe el correo con el que te registraste en este equipo y crea una clave nueva.</p>
+<input id="olvCorreo" type="email" placeholder="✉️  Correo registrado">
+<div class="clave"><input id="olvClave" type="password" placeholder="🔒  Nueva contraseña"><span onclick="verClave('olvClave',this)">👁️</span></div>
+<button class="ingresar" onclick="recuperar()">Guardar nueva contraseña</button>
+<button class="crear" onclick="mostrar('login')">‹ Volver a ingresar</button>
 </div>
+
+<div id="registro" class="pantalla">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Crear cuenta</h1>
+<p class="sub">Regístrate gratis para comenzar</p>
+<input id="regNombre" type="text" placeholder="👤  Nombre completo">
+<input id="regCorreo" type="email" placeholder="✉️  Correo electrónico">
+<div class="clave"><input id="regClave" type="password" placeholder="🔒  Crear contraseña"><span onclick="verClave('regClave',this)">👁️</span></div>
+<button class="ingresar" onclick="registrar()">Crear mi cuenta &nbsp;›</button>
+<p>¿Ya tienes cuenta?</p>
+<button class="crear" onclick="mostrar('login')">Ingresar</button>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
-<div id="vistaInventario" class="oculto">
-<button class="btn-volver" onclick="mostrar('menu')">⬅️ Volver al Menú</button>
-<div class="top"><h1>🚑 INVENTARIO MÓVIL DIARIO</h1><p>Por norma - Cuenta lo que tienes y guarda</p></div>
-<div class="box">
-<label>Paramédico</label><br><input id="inv-paramedico" placeholder="Tu nombre"><br>
-<label>Móvil</label><br><select id="inv-movil"><option>MOVIL 13</option><option>MOVIL 37</option><option>MOVIL O2</option></select><br>
-<label>Turno</label><br><select id="inv-turno"><option>Diurno</option><option>Nocturno</option></select><br>
-<label>Temperatura °C</label><br><input id="inv-temp" placeholder="Ej: 22"><br>
-<label>Humedad %</label><br><input id="inv-hum" placeholder="Ej: 60"><br>
-<label>Novedades / Observaciones</label><br><input id="inv-novedades" placeholder="Si algo no cumple, escríbelo aquí">
+
+<div id="app" class="pantalla">
+<div class="top">
+<div><img src="icon-512.png.png"><div><b>CH GROUP</b><br><span class="rojoTxt">ACADEMIA DIGITAL</span></div></div>
+<div style="text-align:right">🔔 &nbsp; ⭕<br><b id="saludo">Hola, Usuario</b><br><small>¿Qué quieres aprender hoy?</small></div>
 </div>
-<div class="box resumen" id="resumen">🔄 Cuenta los artículos abajo</div>
-<div id="listas"></div>
-<div class="box"><button class="btn-inv" onclick="guardarInventario()">✅ GUARDAR INVENTARIO DIARIO</button><p id="msgInv" style="text-align:center;font-weight:bold"></p></div>
+<input class="buscador" placeholder="🔍 Buscar temas...">
+<div class="tarjeta">
+<span class="etiqueta">DISPONIBLE AHORA</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<button class="ingresar" onclick="mostrar('curso')">Comenzar capacitación &nbsp;›</button>
 </div>
+<h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
+<div class="grid">
+<div class="tema activo" onclick="mostrar('curso')">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
+<div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>RESCATE VEHICULAR<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>MATERIALES PELIGROSOS<small>PRÓXIMAMENTE</small></div>
+</div>
+<button class="crear" onclick="salir()">Cerrar sesión</button>
+<div class="nav"><b>⌂<br>Inicio</b><span>📖<br>Cursos</span><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<div id="curso" class="pantalla">
+<div class="volver" onclick="mostrar('app')">‹ Atrás</div>
+<div class="tarjeta" style="margin-top:16px">
+<span class="etiqueta">GRATIS · 40 HORAS · AHA 2025</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<p>Contenido actualizado según las guías AHA 2025 de RCP y atención cardiovascular de emergencia.</p>
+</div>
+<h3 id="textoProgreso" style="text-align:left">TU PROGRESO · 0%</h3>
+<div class="barra"><div id="barraProgreso"></div></div>
+<h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
+<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Escena 360°, respuesta, respiración y pulso</small></div></div>
+<div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
+<div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
+<div class="modulo"><div class="numero">5</div><div><b>RCP en niños y lactantes</b><br><small>Lactante: talón de una mano o dos pulgares rodeando el tórax. Ya no dos dedos · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">6</div><div><b>Atragantamiento</b><br><small>Adulto y niño: 5 golpes en espalda + 5 compresiones abdominales. Lactante: 5 + 5 torácicas · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">7</div><div><b>Emergencia por opioides</b><br><small>Reconocimiento, RCP y naloxona sin retrasar las compresiones · AHA 2025</small></div></div>
+<button class="crear" disabled>🔒 Evaluación final · 20 preguntas</button>
+<p class="pie">Completa los módulos para desbloquear la evaluación.<br>Apruebas con 16 de 20.</p>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<div id="leccion" class="pantalla">
+<div class="volver" onclick="mostrar('curso')">‹ Atrás</div>
+<span class="etiqueta" style="margin-top:16px">MÓDULO 1 · AHA 2025</span>
+<h1 style="font-size:30px">Fundamentos y seguridad</h1>
+<p class="sub">Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.</p>
+
+<div class="paso"><b>1. Seguridad de la escena · revisión 360°</b><br><br>
+👆 <b>Arriba:</b> cables, objetos que puedan caer, estructuras inestables.<br>
+👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso, cables en el suelo.<br>
+👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, personas agresivas.<br>
+🔄 <b>Detrás de ti:</b> tu ruta de salida y por dónde llegará la ayuda.<br><br>
+Si la escena no es segura, no entres. Pide ayuda especializada y espera.</div>
+
+<div class="paso"><b>2. Comprueba si responde</b><br>Toca firmemente los hombros y grita cerca del oído: <b>“¿Está bien? ¿Me escucha?”</b><br>Si responde, déjalo en la posición en que lo encontraste si no hay peligro, vigílalo y pide ayuda.</div>
+
+<div class="paso"><b>3. Activa ayuda de inmediato</b><br>Si no responde, grita pidiendo ayuda. Señala a una persona concreta: <b>“Usted, llame a emergencias y traiga un DEA”</b>.<br>Si estás solo, llama en altavoz sin alejarte de la víctima.</div>
+
+<div class="paso"><b>4. Verifica respiración Y pulso al mismo tiempo</b><br>Máximo <b>10 segundos</b>, las dos cosas a la vez:<br><br>
+👀 <b>Respiración:</b> mira si el pecho se eleva de forma normal y regular.<br>
+✋ <b>Pulso adulto y niño:</b> carotídeo, al lado de la tráquea.<br>
+👶 <b>Pulso lactante:</b> braquial, en la cara interna del brazo.</div>
+
+<div class="paso"><b>5. Decide sin demorarte</b><br>
+✅ Respira normal y tiene pulso: vigila y espera ayuda.<br>
+❌ No respira normal, no tiene pulso o tienes duda: <b>inicia RCP de inmediato</b> y usa el DEA en cuanto llegue.</div>
+
+<h3 class="tituloSeccion">🎥 VIDEO · CÓMO SE HACE</h3>
+<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Revisión 360°, respuesta, respiración y pulso<br><small>Próximamente</small></div>
+
+<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL</h3>
+<div class="mapa">
+<div class="caja">¿ESCENA SEGURA? · 360°</div><div class="flecha">↓</div>
+<div class="caja">¿RESPONDE?</div><div class="flecha">↓ No</div>
+<div class="caja">PIDE AYUDA + DEA</div><div class="flecha">↓</div>
+<div class="dos"><div class="mini">👀<br><b>Respiración</b><br>¿Normal?</div><div class="mini">✋<br><b>Pulso</b><br>¿Presente?</div></div>
+<div class="flecha">↓ Máximo 10 segundos</div>
+<div class="caja">SI FALTA ALGO O DUDAS → RCP YA</div>
+</div>
+
+<div class="nota">⚠️ <b>Para tener en cuenta</b><br>
+• El jadeo o boqueo agónico NO es respiración normal.<br>
+• No busques el pulso más de 10 segundos.<br>
+• Si tienes duda del pulso, comprime.<br>
+• Señala a una persona concreta para llamar y traer el DEA, no grites al aire.<br>
+• Tu seguridad va primero: un rescatador lesionado son dos víctimas.</div>
+
+<button class="ingresar" onclick="completar1()">✓ Marcar lección completada</button>
+<button class="crear" onclick="mostrar('curso')">‹ Volver al curso</button>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
 <script>
-const URL_SHEETS="https://script.google.com/macros/s/AKfycbxvPMHq4zNYOIocyPlPFYt-M0P8cUHFSOiRbVR0jDWP_5boleoAFS-qMgB3LksQTMTljg/exec";
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 function mostrar(id){
-  ['menu','vistaGasto','vistaInventario'].forEach(x=>document.getElementById(x).classList.add('oculto'));
-  document.getElementById(id).classList.remove('oculto');
+  ['login','registro','app','curso','leccion','olvido'].forEach(x=>document.getElementById(x).style.display='none');
+  document.getElementById(id).style.display='block';
   window.scrollTo(0,0);
 }
-async function enviarGasto(){
-  let d={action:"gastoMovil", fecha:new Date().toISOString().slice(0,10), paramedico:document.getElementById('gasto-paramedico').value, movil:document.getElementById('gasto-movil').value, paciente:document.getElementById('gasto-bitacora').value, bitacora:document.getElementById('gasto-bitacora').value, articulo:document.getElementById('gasto-articulo').value, cantidad:parseInt(document.getElementById('gasto-cantidad').value), bodega:document.getElementById('gasto-movil').value};
-  if(!d.paramedico||!d.articulo||!d.cantidad){alert('Falta nombre, artículo o cantidad'); return;}
-  document.getElementById('msgGasto').innerText="⏳ Enviando...";
-  await fetch(URL_SHEETS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
-  document.getElementById('msgGasto').innerText="✅ Gasto guardado";
-  document.getElementById('gasto-articulo').value=""; document.getElementById('gasto-bitacora').value="";
+function verClave(id,ojo){
+  const c=document.getElementById(id);
+  c.type=c.type==='password'?'text':'password';
+  ojo.textContent=c.type==='password'?'👁️':'🙈';
 }
-const DATA=[
-{c:"EQUIPOS BIOMÉDICOS",tipo:"numero",items:[["CAMILLA PRINCIPAL CON ANCLAJE Y CINTURONES",1],["SILLA DE RUEDAS CON CINTURÓN",1],["ATRIL PORTA SUERO",1],["ASPIRADOR DE SECRECIONES",1],["CILINDRO OXÍGENO BASE",1],["CILINDRO OXÍGENO PORTÁTIL",1],["FLUJO-MANÓMETRO PORTÁTIL",1],["MANÓMETRO / FLUJÓMETRO BASE O DE PARED",1],["MONITOR MULTIPARÁMETROS",1],["BRAZALETE DE UNA VÍA ADULTO",1],["BRAZALETE DE UNA VÍA PEDIÁTRICO",1],["SENSOR DE SPO2",1],["CABLES DE ECG",1],["ELECTRODOS",10],["FONENDOSCOPIO ADULTO",1],["TENSIÓMETRO ADULTO",1],["FONENDOSCOPIO PEDIÁTRICO",1],["TENSIÓMETRO PEDIÁTRICO",1],["DEA",1],["PARCHES DEA ADULTO / PEDIÁTRICO",1],["TERMOHIGRÓMETRO",1],["TERMÓMETRO DIGITAL",1],["GLUCÓMETRO",1],["TIRILLAS DE GLUCÓMETRO",10],["LINTERNA PUPILERA CON PILAS",1],["SATURADOR PORTÁTIL",1]]},
-{c:"TRAUMA",tipo:"numero",items:[["TABLA ESPINAL LARGA",1],["CORREAS DE SUJECIÓN TIPO ARAÑA",1],["TABLA DORSAL CON CORREAS",1],["INMOVILIZADOR CERVICAL ADULTO M Y L",2],["INMOVILIZADOR CERVICAL PEDIÁTRICO XS Y S",2],["INMOVILIZADORES DE EXTREMIDADES",1],["TORNIQUETE CONTROL DE HEMORRAGIAS",1]]},
-{c:"RESPIRATORIO ADULTO",tipo:"numero",items:[["BVM ADULTO",1],["CÁNULA PUNTA NASAL ADULTA",2],["MASCARILLA CON RESERVORIO ADULTO",2],["MASCARILLA SIMPLE ADULTA",2],["MÁSCARA LARÍNGEA ADULTO",2],["MANGUERA PARA ASPIRADOR",1],["SONDA DE ASPIRAR ADULTA",2],["CÁNULA DE GUEDEL #3",1],["CÁNULA DE GUEDEL #4",1],["CÁNULA DE GUEDEL #5",1],["HUMIDIFICADORES SIMPLE",1]]},
-{c:"RESPIRATORIO PEDIÁTRICO",tipo:"numero",items:[["BVM PEDIÁTRICO",1],["CÁNULA PUNTA NASAL PEDIÁTRICA",1],["MASCARILLA CON RESERVORIO PEDIÁTRICA",1],["MASCARILLA SIMPLE PEDIÁTRICA",1],["MÁSCARA LARÍNGEA PEDIÁTRICA",2],["SONDA DE ASPIRAR PEDIÁTRICA",1],["CÁNULA DE GUEDEL #0",1],["CÁNULA DE GUEDEL #1",1],["CÁNULA DE GUEDEL #2",1],["PERILLA DE SUCCIÓN",1]]},
-{c:"CIRCULATORIO",tipo:"numero",items:[["CATÉTER VENOSO #18",2],["CATÉTER VENOSO #24",2],["EQUIPO MACROGOTEO",2],["EQUIPO MICROGOTEO",2],["JERINGA 5CC",2],["JERINGA 10CC",2],["TORNIQUETE IV",1]]},
-{c:"QUIRÚRGICOS",tipo:"numero",items:[["CAJA DE GUANTES DESECHABLES",2],["CAJA DE TAPABOCAS",1],["TAPABOCAS DE ALTA EFICIENCIA",2],["APÓSITO GASA Y ALGODÓN",2],["COMPRESA PAQUETE X 5 UND",1],["GASAS PRECORTADAS",5],["ESPARADRAPO",1],["MICROPORE",1],["GANCHOS DE CORDÓN UMBILICAL",2],["MANTA TÉRMICA",1],["SÁBANAS DE CAMILLA",5],["GUANTES ESTÉRILES 7.5",2],["FORRO PROTECTOR DE CAMILLA",1],["VENDA ELÁSTICA 6X5",2],["VENDA ELÁSTICA 5X5",2],["VENDA ELÁSTICA 4X5",2],["VENDA ELÁSTICA 3X5",2],["VENDA ELÁSTICA 2X5",2]]},
-{c:"MEDICAMENTOS / SOLUCIONES",tipo:"numero",items:[["CLORURO DE SODIO POR 500CC",2],["LACTATO DE RINGER POR 500CC",1],["DEXTROSA 5% POR 500CC",1],["ALCOHOL ANTISÉPTICO",1],["ALCOHOL ANTIBACTERIAL",1],["JABÓN QUIRÚRGICO",1],["OXÍGENO CILINDRO BASE PSI",1],["OXÍGENO CILINDRO PORTÁTIL PSI",1]]},
-{c:"OTROS ELEMENTOS",tipo:"numero",items:[["NEVERA PLÁSTICA",1],["PILAS CONGELADAS",2],["RIÑONERA",1],["PATO HOMBRES",1],["PATO MUJERES",1],["EXTINTOR ABC DE 5 LIBRAS",1],["MONOGAFAS",1]]},
-{c:"KIT DE DERRAMES",tipo:"numero",items:[["GELIFICANTE SANISORB ACTIVO POLICLEAN",1],["BENZALDINA / BENZATELC / QUAT-DINA",1],["AMARRAS",2],["GUANTE LÁTEX",1],["PAR TAPABOCAS",1],["BOLSA ROJA DE RECOLECCIÓN",1],["PAÑOS ABSORBENTES",2],["ESPÁTULA Y MINI RECOGEDOR",1]]},
-{c:"KIT DE AGENTES QUÍMICOS",tipo:"numero",items:[["BATA QUIRÚRGICA",1],["BOLSA ZIPLOC",1],["SÁBANA",1],["GUANTES - 1 PAR",1],["GORROS Y POLAINAS - 1 JUEGO",1],["BOTELLA DE AGUA",1],["LINTERNA",1],["CINTA DE REACCIÓN PH",1],["PAPEL CRAV",1]]},
-{c:"KIT DE VIOLENCIA SEXUAL",tipo:"numero",items:[["BATA QUIRÚRGICA",1],["SÁBANA",1],["GORROS",2],["POLAINAS",2],["BOLSA ZIPLOC",3],["BOLSA ROJA",2],["GUANTES DE NITRILO - PARES",5],["FORMATO CONSENTIMIENTO INFORMADO",1],["FORMATO CADENA DE CUSTODIA",1],["HISOPOS ESTÉRILES",4]]},
-{c:"RESIDUOS",tipo:"numero",items:[["GUARDIÁN DE SEGURIDAD ROTULADO",1],["RECIPIENTE ROJO Y NEGRO ROTULADO",1],["BOLSAS NEGRAS",7],["BOLSAS ROJAS",7]]},
-{c:"ESTADO INTERIOR DEL HABITÁCULO",tipo:"estado",items:[["Ventilador",1],["Asientos",1],["Calcomanías internas",1],["Luces internas",1],["Techo, paredes y acrílicos",1]]},
-];
-let html="";
-DATA.forEach((g,gi)=>{
-  let titulo = g.tipo==="estado" ? `${g.c} - Elige BUENO, MALO o REGULAR` : g.c;
-  html+=`<h2 class="seccion">${titulo}</h2><table><tr><th>Artículo</th><th>Debe tener (X)</th><th>Contado / Estado</th><th>Faltante / Sobrante</th><th>Estado</th></tr>`;
-  g.items.forEach((it,ii)=>{
-    if(g.tipo==="estado"){
-      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>-</b></td><td><select class="estado" id="c-${gi}-${ii}" onchange="calc()"><option>BUENO</option><option>REGULAR</option><option>MALO</option></select></td><td id="f-${gi}-${ii}">-</td><td id="e-${gi}-${ii}">✅ BUENO</td></tr>`;
-    } else {
-      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>${it[1]}</b></td><td><div class="wrap-cant"><input class="cant" type="number" id="c-${gi}-${ii}" value="${it[1]}" oninput="calc()"><div class="flechas"><button class="btn-flecha" onclick="cambiar(${gi},${ii},1)">▲</button><button class="btn-flecha" onclick="cambiar(${gi},${ii},-1)">▼</button></div></div></td><td id="f-${gi}-${ii}">✅ 0</td><td id="e-${gi}-${ii}">✅ Completo</td></tr>`;
-    }
-  });
-  html+=`</table><br>`;
-});
-document.getElementById('listas').innerHTML=html;
-function cambiar(gi,ii,d){
-  let inp=document.getElementById(`c-${gi}-${ii}`);
-  let v=(parseInt(inp.value)||0)+d;
-  if(v<0) v=0;
-  inp.value=v;
-  calc();
+function registrar(){
+  const nombre=regNombre.value.trim(),correo=regCorreo.value.trim().toLowerCase(),clave=regClave.value;
+  if(!nombre||!correo||!clave){alert('Completa las 3 casillas');return;}
+  localStorage.setItem('usuario_'+correo,JSON.stringify({nombre,correo,clave}));
+  entrar(nombre);
 }
-function calc(){
-  let falta=0, sobra=0, total=0;
-  DATA.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{
-    total++;
-    let fila=document.getElementById(`fila-${gi}-${ii}`); let est=document.getElementById(`e-${gi}-${ii}`); let fal=document.getElementById(`f-${gi}-${ii}`);
-    if(g.tipo==="estado"){
-      let v=document.getElementById(`c-${gi}-${ii}`).value;
-      if(v==="BUENO"){ fila.className="ok"; est.innerText="✅ BUENO"; fal.innerText="-"; }
-      else if(v==="REGULAR"){ fila.className="regular"; est.innerText="⚠️ REGULAR - Revisar"; fal.innerText="⚠️ REGULAR"; falta++; }
-      else { fila.className="falta"; est.innerText="❌ MALO - No cumple"; fal.innerText="❌ MALO"; falta++; }
-    } else {
-      let v=parseInt(document.getElementById(`c-${gi}-${ii}`).value)||0;
-      let dif = v - it[1];
-      if(dif===0){ fila.className="ok"; est.innerText="✅ Completo"; fal.innerText="✅ 0"; }
-      else if(dif<0){ fila.className="falta"; est.innerText=`❌ Faltan ${Math.abs(dif)}`; fal.innerText=`❌ Faltan ${Math.abs(dif)}`; falta++; }
-      else { fila.className="sobra"; est.innerText=`⚠️ Sobran ${dif}`; fal.innerText=`⚠️ Sobran ${dif}`; sobra++; }
-    }
-  });});
-  let msg = `✅ TODO COMPLETO - ${total} artículos listos`;
-  if(falta>0 || sobra>0) msg = `⚠️ TIENES ${falta} FALTANTES Y ${sobra} SOBRANTES POR REVISAR - Se guardará la novedad`;
-  document.getElementById('resumen').innerHTML = msg;
+function ingresar(){
+  const correo=loginCorreo.value.trim().toLowerCase(),clave=loginClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado. Crea tu cuenta gratis.');return;}
+  const u=JSON.parse(datos);
+  if(u.clave!==clave){alert('Contraseña incorrecta');return;}
+  entrar(u.nombre);
 }
-calc();
-async function guardarInventario(){
-  let p=document.getElementById('inv-paramedico').value.trim();
-  if(!p){alert('Escribe tu nombre'); return;}
-  let items=[];
-  DATA.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{
-    if(g.tipo==="estado"){
-      let v=document.getElementById(`c-${gi}-${ii}`).value;
-      items.push({categoria:g.c, articulo:it[0], ideal:1, contado:v});
-    } else {
-      let v=parseInt(document.getElementById(`c-${gi}-${ii}`).value)||0;
-      items.push({categoria:g.c, articulo:it[0], ideal:it[1], contado:v});
-    }
-  });});
-  document.getElementById('msgInv').innerText="⏳ Guardando...";
-  await fetch(URL_SHEETS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:"inventarioMovilDiarioHorizontal", fecha:new Date().toISOString().slice(0,10), paramedico:p, movil:document.getElementById('inv-movil').value, turno:document.getElementById('inv-turno').value, temperatura:document.getElementById('inv-temp').value, humedad:document.getElementById('inv-hum').value, novedades:document.getElementById('inv-novedades').value, items:items})});
-  document.getElementById('msgInv').innerText="✅ Inventario diario guardado";
-  alert('Guardado. Quedó en 1 sola fila horizontal.');
+function recuperar(){
+  const correo=olvCorreo.value.trim().toLowerCase(),clave=olvClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado en este equipo.');return;}
+  if(!clave){alert('Escribe la nueva contraseña');return;}
+  const u=JSON.parse(datos);u.clave=clave;
+  localStorage.setItem('usuario_'+correo,JSON.stringify(u));
+  alert('Contraseña actualizada. Ya puedes ingresar.');
+  mostrar('login');
 }
+function entrar(nombre){
+  localStorage.setItem('sesion',nombre);
+  saludo.textContent='Hola, '+nombre;
+  mostrar('app');
+}
+function salir(){localStorage.removeItem('sesion');mostrar('login');}
+function actualizarProgreso(){
+  const hecho=localStorage.getItem('modulo1')==='ok';
+  const pct=hecho?14:0;
+  textoProgreso.textContent='TU PROGRESO · '+pct+'%';
+  barraProgreso.style.width=pct+'%';
+  num1.textContent=hecho?'✓':'1';
+}
+function completar1(){
+  localStorage.setItem('modulo1','ok');
+  actualizarProgreso();
+  alert('¡Módulo 1 completado!');
+  mostrar('curso');
+}
+actualizarProgreso();
+const sesion=localStorage.getItem('sesion');
+if(sesion) entrar(sesion);
 </script>
 </body>
 </html>
